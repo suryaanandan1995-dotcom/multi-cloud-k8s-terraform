@@ -1,0 +1,37 @@
+# Local .terraform directories
+**/.terraform/*
+
+# Terraform state files (never commit state — it can contain secrets)
+*.tfstate
+*.tfstate.*
+*.tfstate.backup
+
+# Crash log files
+crash.log
+crash.*.log
+
+# Variable files with real values; keep the .example committed
+*.tfvars
+*.tfvars.json
+!*.tfvars.example
+
+# CLI configuration and override files
+.terraformrc
+terraform.rc
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Plan output files
+*.tfplan
+plan.out
+
+# Lock file: optional to commit. Ignored here to avoid OS-specific hash churn.
+.terraform.lock.hcl
+
+# Editor / OS noise
+.DS_Store
+.idea/
+.vscode/
+*.swp

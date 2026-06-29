@@ -1,0 +1,24 @@
+# Sample values for the ingress-nginx Helm chart.
+# Repo:  https://kubernetes.github.io/ingress-nginx
+# Chart: ingress-nginx/ingress-nginx
+
+controller:
+  # Expose the controller via a cloud LoadBalancer; each provider attaches its
+  # native LB (ELB / Google LB / Azure LB) automatically.
+  service:
+    type: LoadBalancer
+
+  # Two replicas spread across nodes for resilience.
+  replicaCount: 2
+
+  resources:
+    requests:
+      cpu: 100m
+      memory: 128Mi
+    limits:
+      cpu: 200m
+      memory: 256Mi
+
+  # Surface Prometheus-compatible metrics for scraping.
+  metrics:
+    enabled: true

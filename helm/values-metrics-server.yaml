@@ -1,0 +1,21 @@
+# Sample values for the metrics-server Helm chart.
+# Repo:  https://kubernetes-sigs.github.io/metrics-server/
+# Chart: metrics-server/metrics-server
+
+# Run two replicas for availability on multi-node clusters.
+replicas: 2
+
+# Some managed clusters present kubelet certs that the apiserver cannot
+# verify by default. This flag is commonly required on self-managed/dev
+# clusters; review before enabling in production.
+args:
+  - --kubelet-insecure-tls
+  - --kubelet-preferred-address-types=InternalIP
+
+resources:
+  requests:
+    cpu: 50m
+    memory: 64Mi
+  limits:
+    cpu: 100m
+    memory: 128Mi

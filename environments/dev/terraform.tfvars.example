@@ -1,0 +1,31 @@
+# Copy this file to terraform.tfvars and adjust for your environment.
+#   cp terraform.tfvars.example terraform.tfvars
+#
+# terraform.tfvars is gitignored; the .example file is committed.
+
+# ----------------------------- Feature flags -------------------------------
+enable_aws   = true
+enable_gcp   = false
+enable_azure = false
+
+# ------------------------------- Common ------------------------------------
+cluster_name       = "dev-k8s"
+kubernetes_version = "1.30"
+
+# --------------------------------- AWS -------------------------------------
+aws_region = "us-east-1"
+
+# --------------------------------- GCP -------------------------------------
+# Required when enable_gcp = true
+gcp_project_id = "my-gcp-project-id"
+gcp_region     = "us-central1"
+
+# -------------------------------- Azure ------------------------------------
+azure_location = "eastus"
+
+# --------------------------------- Tags ------------------------------------
+tags = {
+  environment = "dev"
+  managed-by  = "terraform"
+  project     = "multi-cloud-k8s"
+}
